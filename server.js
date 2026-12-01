@@ -18,6 +18,23 @@ const MIME_TYPES = {
     ".ico": "image/x-icon" 
 };
 
+async function mirror(res, upstreamPath, searchParams) {
+
+    const query = searchParams.toString();
+    const target = API_BASE + upstreamPath + (query ? "?" + query : "");
+
+    try {
+        const upstream = await fetch(target);
+        const body = await upstream.text();
+        res.writeHead(upstream.status, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(body);
+    } catch (error) {
+        console.error("Upstream request failed:", target, error.message);
+        res.writeHead(502, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify({ message: "Could not reach the products API endpoint." }));
+    }
+}
+
 function serveStatic(res, pathname) {
 
     const relative = pathname === "/" ? "index.html" : decodeURIComponent(pathname);

@@ -1,0 +1,12 @@
+{
+    "name": "lab5-backend-js",
+    "version": "1.0.0",
+    "description": "Lab 5 - Backend for ISCS 30.33, aiming A tier using only Node modules",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "engines": {
+        "node": ">=18"
+    }
+}
