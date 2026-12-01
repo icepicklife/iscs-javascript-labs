@@ -1,6 +1,6 @@
 export class ProductAPI {
 
-    static BASE_LINK = "https://dummyjson.com";
+    static BASE_LINK = "";
     static #brandIndexCache = null;
 
     static async fetchJson(url) {
@@ -29,7 +29,7 @@ export class ProductAPI {
     static async loadBrandIndex() {
         if (!ProductAPI.#brandIndexCache) {
             const data = await ProductAPI.fetchJson(
-                ProductAPI.BASE_LINK + "/products?limit=0&select=title,brand"
+                ProductAPI.BASE_LINK + "/brand"
             );
             ProductAPI.#brandIndexCache = data.products || [];
         }
